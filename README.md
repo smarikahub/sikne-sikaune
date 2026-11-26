@@ -57,32 +57,17 @@ creates missing objects):
   < /Applications/XAMPP/xamppfiles/htdocs/sikne-sikaune/sql/setup.local.sql
 ```
 
-## Database schema
+## Database schema (starting point)
 
 | Table | Purpose |
 |---|---|
-| `users` | students + admins, profile fields, `role`, `is_active` |
-| `skills` | admin-managed catalogue, `is_active` |
-| `user_skills` | skills a user offers/wants, with `level` (Beginner/Intermediate/Advanced) |
-| `user_availability` | weekly time slots (day 0=Sun .. 6=Sat) |
-| `exchange_requests` | two-party request: wanted skill + offered skill, links to a group |
-| `exchange_groups` | two-way or three-way (DFS cycle) exchange |
-| `exchange_group_members` | who gives/receives which skill in a group |
-| `conversations` | message threads between two users |
-| `messages` | messages, with `read_at` |
-| `learning_sessions` | scheduled sessions between a host and a learner |
-| `reviews` | 1-5 rating + comment per session |
-| `schema_migrations` | which migrations have been applied |
+| `users` | accounts: name, email, password hash, bio |
+| `skills` | master list of skills, with category |
+| `user_skills` | which skills a user offers or wants |
+| `exchange_requests` | a request from one user to another |
+| `messages` | simple sender/receiver messages |
 
-### Applying migrations
-
-```bash
-cd /Applications/XAMPP/xamppfiles/htdocs/sikne-sikaune
-/Applications/XAMPP/xamppfiles/bin/php scripts/migrate.php
-```
-
-Each file in `sql/migrations/` runs once and is recorded. Re-running is safe.
-Always take a backup first (see below).
+More tables will be added one at a time as each feature is built.
 
 ### Backups
 
