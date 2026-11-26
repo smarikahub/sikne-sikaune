@@ -1,0 +1,10 @@
+# Local secrets - never commit these
+config/db.local.php
+*.local.sql
+.env
+.env.*
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,11 @@
+{
+    "intelephense.environment.phpVersion": "8.2.4",
+    "intelephense.environment.includePaths": [],
+    "files.associations": {
+        "*.php": "php"
+    },
+    "emmet.includeLanguages": {
+        "php": "html"
+    },
+    "editor.renderWhitespace": "boundary"
+}
