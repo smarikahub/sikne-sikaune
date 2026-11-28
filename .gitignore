@@ -1,10 +1,9 @@
-# Local secrets - never commit these
+# local secrets
 config/db.local.php
-*.local.sql
-.env
-.env.*
 
-# Editor / OS noise
+# macOS
 .DS_Store
-Thumbs.db
+
+# editor / logs
 *.log
+*.bak

@@ -2,8 +2,8 @@
 /**
  * Database connection.
  *
- * Real credentials live in config/db.local.php, which is never committed
- * to Git. If that file is missing, safe placeholders are used instead.
+ * Real credentials live in config/db.local.php, which is never committed.
+ * If that file is missing, safe placeholders are used instead.
  */
 
 if (file_exists(__DIR__ . '/db.local.php')) {
@@ -32,6 +32,6 @@ try {
         ]
     );
 } catch (PDOException $e) {
-    // Keep the page usable while you are still setting the database up.
+    // Keep the page usable while the database is still being set up.
     $dbError = $e->getMessage();
 }
