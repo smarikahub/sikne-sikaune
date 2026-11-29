@@ -86,7 +86,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 <main class="page page-narrow">
     <div class="card">
-        <h2>Create your account</h2>
+        <h2>Join Sikne Sikaune</h2>
         <p class="hint">One account. You can both teach and learn.</p>
 
         <?php if ($registered): ?>

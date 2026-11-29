@@ -65,8 +65,8 @@ require __DIR__ . '/includes/header.php';
 ?>
 <main class="page page-narrow">
     <div class="card">
-        <h2>Log in</h2>
-        <p class="hint">Welcome back. Continue where you left off.</p>
+        <h2>Welcome back</h2>
+        <p class="hint">Log in to continue to your skill exchange.</p>
 
         <?php if ($registered): ?>
             <div class="alert alert-success">
@@ -97,7 +97,7 @@ require __DIR__ . '/includes/header.php';
         </form>
 
         <p style="text-align:center; margin-top:16px; font-size:0.9rem; color:var(--muted);">
-            New here? <a href="register.php">Create an account</a>
+            Don’t have an account? <a href="register.php">Create one</a>
         </p>
     </div>
 </main>

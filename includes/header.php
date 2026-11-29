@@ -31,7 +31,6 @@ $activePage = $activePage ?? '';
                 <?php else: ?>
                     <li><a class="nav-link <?= $activePage === 'home' ? 'active' : '' ?>" href="index.php">Home</a></li>
                     <li><a class="nav-link <?= $activePage === 'login' ? 'active' : '' ?>" href="login.php">Log in</a></li>
-                    <li><a class="nav-link <?= $activePage === 'register' ? 'active' : '' ?>" href="register.php">Create account</a></li>
                 <?php endif; ?>
             </ul>
 
@@ -39,7 +38,7 @@ $activePage = $activePage ?? '';
                 <?php if (!empty($_SESSION['user_id'])): ?>
                     <a class="avatar" href="dashboard.php" aria-label="Profile"><?= strtoupper(substr($_SESSION['user_name'] ?? '?', 0, 1)) ?></a>
                 <?php else: ?>
-                    <a class="avatar" href="login.php" aria-label="Profile">?</a>
+                    <a class="avatar" href="login.php" aria-label="Log in">?</a>
                 <?php endif; ?>
             </div>
         </div>

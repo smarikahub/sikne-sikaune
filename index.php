@@ -6,57 +6,107 @@ require __DIR__ . '/includes/header.php';
 ?>
 <main class="page">
     <?php if ($registered): ?>
-        <div class="alert alert-success">Your account has been created. Pin your first skill.</div>
+        <div class="alert alert-success">Your account has been created. Please log in below.</div>
     <?php endif; ?>
 
+    <!-- 01 / HERO -->
     <section class="hero">
-        <p class="kicker">01 / The idea</p>
-        <h1>Teach what you know.<br>Learn what you need.</h1>
+        <p class="brand-eyebrow">Sikne Sikaune</p>
+        <p class="kicker">01 / A place to exchange skills</p>
+        <h1>You know something.<br>Someone else wants to learn it.</h1>
+        <p class="supporting">Why not learn from each other?</p>
         <p class="lede">
-            A noticeboard for students. Pin a skill you can teach, pin a skill you want to learn,
-            and swap an hour for an hour. No money.
+            Sikne Sikaune brings students together to teach what they know and learn something
+            new in return. Find people with skills that match your interests and explore
+            opportunities to exchange knowledge.
         </p>
+
         <div class="hero-actions">
-            <a class="btn btn-primary" href="register.php">Create your account</a>
+            <a class="btn btn-primary" href="login.php">Log in</a>
         </div>
-        <p class="margin-note">Example: Canva for Excel. Guitar for Python. Nepali for statistics.</p>
+
+        <div class="hero-visual" aria-hidden="true">
+            <span class="exchange-tag offer">Canva</span>
+            <span class="exchange-arrow">↔</span>
+            <span class="exchange-tag want">Excel</span>
+        </div>
+        <p class="exchange-caption">Two students, swapping an hour.</p>
     </section>
 
+    <!-- 02 / ABOUT -->
     <section class="section">
-        <p class="kicker">02 / How it works</p>
-        <h2>Three steps</h2>
+        <p class="kicker">02 / The idea</p>
+        <h2>Learning doesn't always have to happen in a classroom.</h2>
+        <p class="lede">
+            Students have different skills, interests and experiences. Some know things that
+            others want to learn. Sikne Sikaune provides a space where students can connect
+            and exchange those skills without paying for classes.
+        </p>
+    </section>
+
+    <!-- 03 / HOW IT WORKS -->
+    <section class="section">
+        <p class="kicker">03 / How it works</p>
+        <h2>A simple way to learn from each other.</h2>
         <ol class="steps">
             <li class="step">
-                <span class="step-num">1</span>
+                <span class="step-num">01</span>
                 <div>
-                    <strong>Pin your skills.</strong>
-                    <span>Add what you can teach and what you want to learn, with a level.</span>
+                    <strong>Add your skills.</strong>
+                    <span>List the skills you can teach and the skills you want to learn.</span>
                 </div>
             </li>
             <li class="step">
-                <span class="step-num">2</span>
+                <span class="step-num">02</span>
                 <div>
-                    <strong>Mark your free time.</strong>
-                    <span>The board only shows people who share a slot.</span>
+                    <strong>Choose your levels.</strong>
+                    <span>Select your current skill level and your target learning level.</span>
                 </div>
             </li>
             <li class="step">
-                <span class="step-num">3</span>
+                <span class="step-num">03</span>
                 <div>
-                    <strong>Swap.</strong>
-                    <span>Both sides gain something, so the exchange is fair.</span>
+                    <strong>Set your availability.</strong>
+                    <span>Add your weekly free time.</span>
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">04</span>
+                <div>
+                    <strong>Explore exchanges.</strong>
+                    <span>View potential matches, send an exchange request and arrange a learning session after acceptance.</span>
                 </div>
             </li>
         </ol>
     </section>
 
+    <!-- 04 / WHY EXCHANGE -->
     <section class="section">
-        <p class="kicker">03 / Why exchange</p>
-        <h2>Students already know things</h2>
-        <p>
-            Most students already know something another student needs. A designer wants Excel.
-            An Excel user wants design. If they can find each other, both learn without paying for a class.
+        <p class="kicker">04 / Why it matters</p>
+        <h2>Everyone has something worth sharing.</h2>
+        <p class="lede">
+            You don't need to be an expert to have something useful to teach. A skill you have
+            already learned might be exactly what another student wants to learn. Through skill
+            exchange, students get an opportunity to share knowledge and learn from one another.
         </p>
+        <div class="examples">
+            <p class="example"><strong>Canva</strong> for Excel</p>
+            <p class="example"><strong>English</strong> for Python</p>
+            <p class="example"><strong>Photography</strong> for public speaking</p>
+            <p class="example"><strong>Mathematics</strong> for video editing</p>
+        </div>
+    </section>
+
+    <!-- 05 / FINAL -->
+    <section class="section final">
+        <h2>Start with what you know.</h2>
+        <p class="lede">
+            Explore a different way of learning, where students help students and knowledge
+            goes both ways.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="login.php">Log in</a>
+        </div>
     </section>
 </main>
 <?php require __DIR__ . '/includes/footer.php'; ?>
