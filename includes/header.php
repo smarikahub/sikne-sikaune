@@ -18,7 +18,7 @@ $activePage = $activePage ?? '';
 <body>
     <header class="navbar">
         <div class="navbar-inner">
-            <a class="brand" href="index.php">
+            <a class="brand" href="about.php">
                 <span>
                     <span class="brand-name">Sikne Sikaune</span>
                     <span class="brand-sub">Skill exchange</span>
@@ -27,9 +27,12 @@ $activePage = $activePage ?? '';
 
             <ul class="nav-links">
                 <?php if (!empty($_SESSION['user_id'])): ?>
+                    <li><a class="nav-link <?= $activePage === 'explore' ? 'active' : '' ?>" href="explore.php">Explore</a></li>
                     <li><a class="nav-link <?= $activePage === 'dashboard' ? 'active' : '' ?>" href="dashboard.php">Dashboard</a></li>
                 <?php else: ?>
                     <li><a class="nav-link <?= $activePage === 'home' ? 'active' : '' ?>" href="index.php">Home</a></li>
+                    <li><a class="nav-link <?= $activePage === 'explore' ? 'active' : '' ?>" href="explore.php">Explore</a></li>
+                    <li><a class="nav-link <?= $activePage === 'about' ? 'active' : '' ?>" href="about.php">About</a></li>
                     <li><a class="nav-link <?= $activePage === 'login' ? 'active' : '' ?>" href="login.php">Log in</a></li>
                 <?php endif; ?>
             </ul>
