@@ -1,5 +1,6 @@
 <?php
-session_start();
+require __DIR__ . '/includes/session.php';
+ss_start_session();
 
 require __DIR__ . '/config/db.php';
 

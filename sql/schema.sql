@@ -1,54 +1,66 @@
--- Sikne Sikaune schema
--- Run this in MySQL to (re)create the database structure.
 
-CREATE DATABASE IF NOT EXISTS sikne_sikaune
-    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 392 410"
+     width="392"
+     height="410">
 
-USE sikne_sikaune;
+  <defs>
+    <linearGradient id="topColor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A96D82"/>
+      <stop offset="100%" stop-color="#986174"/>
+    </linearGradient>
 
-CREATE TABLE IF NOT EXISTS users (
-    id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    full_name     VARCHAR(80)  NOT NULL,
-    email         VARCHAR(120) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
-    created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    <linearGradient id="bottomColor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E3A58F"/>
+      <stop offset="100%" stop-color="#D9957F"/>
+    </linearGradient>
+  </defs>
 
-CREATE TABLE IF NOT EXISTS skills (
-    id       INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    name     VARCHAR(60)  NOT NULL UNIQUE,
-    category VARCHAR(40)  NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  <!-- Top circular arrow -->
+  <path
+    d="M 172 229
+       C 103 225, 51 202, 52 130
+       C 52 69, 91 43, 147 43
+       C 213 43, 271 70, 310 130"
+    fill="none"
+    stroke="url(#topColor)"
+    stroke-width="29"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 
-CREATE TABLE IF NOT EXISTS user_skills (
-    id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    user_id    INT UNSIGNED NOT NULL,
-    skill_id   INT UNSIGNED NOT NULL,
-    type       ENUM('teach','want') NOT NULL,
-    level      ENUM('beginner','intermediate','advanced') NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id)  REFERENCES users(id)  ON DELETE CASCADE,
-    FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE CASCADE,
-    UNIQUE KEY one_per_user_skill_type (user_id, skill_id, type)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  <path
+    d="M 282 78
+       L 316 126
+       Q 331 143 313 149
+       Q 302 151 294 137
+       L 249 125
+       Z"
+    fill="#A96D82"
+  />
 
-INSERT IGNORE INTO skills (name, category) VALUES
-('Canva', 'Design'),
-('Photoshop', 'Design'),
-('Poster design', 'Design'),
-('Video editing', 'Design'),
-('Photography', 'Design'),
-('Excel', 'Tech'),
-('Python', 'Tech'),
-('Web development', 'Tech'),
-('Data entry', 'Tech'),
-('Statistics', 'Tech'),
-('English', 'Languages'),
-('Nepali', 'Languages'),
-('Hindi', 'Languages'),
-('Mathematics', 'Academics'),
-('Science', 'Academics'),
-('Public speaking', 'Academics'),
-('Guitar', 'Creative'),
-('Drawing', 'Creative'),
-('Writing', 'Creative');
+  <!-- Bottom circular arrow -->
+  <path
+    d="M 195 200
+       C 270 210, 337 247, 347 310
+       C 359 372, 308 383, 246 375
+       C 178 367, 121 337, 91 292"
+    fill="none"
+    stroke="url(#bottomColor)"
+    stroke-width="29"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <path
+    d="M 80 277
+       L 146 303
+       L 119 326
+       L 110 350
+       L 76 300
+       Q 68 286 80 277
+       Z"
+    fill="#E3A58F"
+  />
+
+</svg>

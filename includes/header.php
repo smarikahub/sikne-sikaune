@@ -1,7 +1,7 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/session.php';
+ss_start_session();
+
 $activePage = $activePage ?? '';
 ?>
 <!doctype html>
@@ -19,6 +19,7 @@ $activePage = $activePage ?? '';
     <header class="navbar">
         <div class="navbar-inner">
             <a class="brand" href="about.php">
+                <img class="brand-mark" src="assets/logo.svg?v=2" alt="Sikne Sikaune logo" width="46" height="46">
                 <span>
                     <span class="brand-name">Sikne Sikaune</span>
                     <span class="brand-sub">Skill exchange</span>
@@ -28,7 +29,11 @@ $activePage = $activePage ?? '';
             <ul class="nav-links">
                 <?php if (!empty($_SESSION['user_id'])): ?>
                     <li><a class="nav-link <?= $activePage === 'explore' ? 'active' : '' ?>" href="explore.php">Explore</a></li>
+                    <li><a class="nav-link <?= $activePage === 'matches' ? 'active' : '' ?>" href="matches.php">Matches</a></li>
                     <li><a class="nav-link <?= $activePage === 'dashboard' ? 'active' : '' ?>" href="dashboard.php">Dashboard</a></li>
+                    <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+                        <li><a class="nav-link" href="admin/index.php">Admin</a></li>
+                    <?php endif; ?>
                 <?php else: ?>
                     <li><a class="nav-link <?= $activePage === 'home' ? 'active' : '' ?>" href="index.php">Home</a></li>
                     <li><a class="nav-link <?= $activePage === 'explore' ? 'active' : '' ?>" href="explore.php">Explore</a></li>

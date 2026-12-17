@@ -10,27 +10,33 @@ require __DIR__ . '/includes/header.php';
     <?php endif; ?>
 
     <!-- 01 / HERO -->
-    <section class="hero">
-        <p class="brand-eyebrow">Sikne Sikaune</p>
-        <p class="kicker">01 / A place to exchange skills</p>
-        <h1>You know something.<br>Someone else wants to learn it.</h1>
-        <p class="supporting">Why not learn from each other?</p>
-        <p class="lede">
-            Sikne Sikaune brings students together to teach what they know and learn something
-            new in return. Find people with skills that match your interests and explore
-            opportunities to exchange knowledge.
-        </p>
+    <section class="hero hero-split">
+        <div class="hero-copy">
+            <p class="brand-eyebrow">Sikne Sikaune</p>
+            <p class="kicker">01 / A place to exchange skills</p>
+            <h1>You know something.<br><span class="accent">Someone else wants to learn it.</span></h1>
+            <p class="supporting">Why not learn from each other?</p>
+            <p class="lede">
+                Sikne Sikaune brings students together to teach what they know and learn something
+                new in return. Find people with skills that match your interests and explore
+                opportunities to exchange knowledge.
+            </p>
 
-        <div class="hero-actions">
-            <a class="btn btn-primary" href="login.php">Log in</a>
+            <div class="hero-actions">
+                <a class="btn btn-primary btn-pill" href="login.php">Log in</a>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <span class="exchange-tag offer">Canva</span>
+                <span class="exchange-arrow">↔</span>
+                <span class="exchange-tag want">Excel</span>
+            </div>
+            <p class="exchange-caption">Two students, swapping an hour.</p>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-            <span class="exchange-tag offer">Canva</span>
-            <span class="exchange-arrow">↔</span>
-            <span class="exchange-tag want">Excel</span>
+        <div class="hero-media">
+            <img src="assets/hero-user.jpg" alt="A student learning with another student over a video call on a laptop" width="1000" height="667">
         </div>
-        <p class="exchange-caption">Two students, swapping an hour.</p>
     </section>
 
     <!-- 02 / ABOUT -->
@@ -89,11 +95,11 @@ require __DIR__ . '/includes/header.php';
             already learned might be exactly what another student wants to learn. Through skill
             exchange, students get an opportunity to share knowledge and learn from one another.
         </p>
-        <div class="examples">
-            <p class="example"><strong>Canva</strong> for Excel</p>
-            <p class="example"><strong>English</strong> for Python</p>
-            <p class="example"><strong>Photography</strong> for public speaking</p>
-            <p class="example"><strong>Mathematics</strong> for video editing</p>
+        <div class="example-cards">
+            <p class="example-card"><strong>Canva</strong> for Excel</p>
+            <p class="example-card"><strong>English</strong> for Python</p>
+            <p class="example-card"><strong>Photography</strong> for public speaking</p>
+            <p class="example-card"><strong>Mathematics</strong> for video editing</p>
         </div>
     </section>
 
@@ -105,7 +111,7 @@ require __DIR__ . '/includes/header.php';
             goes both ways.
         </p>
         <div class="hero-actions">
-            <a class="btn btn-primary" href="login.php">Log in</a>
+            <a class="btn btn-primary btn-pill" href="login.php">Log in</a>
         </div>
     </section>
 </main>

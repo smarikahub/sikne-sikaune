@@ -1,5 +1,6 @@
 <?php
-session_start();
+require __DIR__ . '/includes/session.php';
+ss_start_session();
 
 require __DIR__ . '/config/db.php';
 
@@ -15,6 +16,7 @@ if (empty($_SESSION['csrf_token'])) {
 $errors = [];
 $email  = '';
 $registered = isset($_GET['registered']);
+$suspendedNotice = isset($_GET['suspended']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email    = mb_strtolower(trim($_POST['email'] ?? ''));
@@ -39,15 +41,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$errors) {
         try {
-            $stmt = $pdo->prepare('SELECT id, full_name, password_hash FROM users WHERE email = ? LIMIT 1');
+            $stmt = $pdo->prepare('SELECT id, full_name, password_hash, role, suspended_until, (suspended_until IS NOT NULL AND suspended_until > NOW()) AS is_suspended FROM users WHERE email = ? LIMIT 1');
             $stmt->execute([$email]);
             $user = $stmt->fetch();
 
             if ($user && password_verify($password, $user['password_hash'])) {
-                $_SESSION['user_id']   = (int) $user['id'];
-                $_SESSION['user_name'] = $user['full_name'];
-                header('Location: dashboard.php');
-                exit;
+                if (!empty($user['is_suspended'])) {
+                    $errors[] = 'This account is temporarily suspended until '
+                        . date('j M Y, H:i', strtotime($user['suspended_until'] ?? ''))
+                        . '. Please contact the admin.';
+                } else {
+                    if (!empty($user['suspended_until'])) {
+                        try {
+                            $clear = $pdo->prepare('UPDATE users SET suspended_until = NULL, suspension_reason = NULL WHERE id = ?');
+                            $clear->execute([(int) $user['id']]);
+                        } catch (PDOException $ex) {
+                            error_log('login suspension clear: ' . $ex->getMessage());
+                        }
+                    }
+
+                    // Give this logged-in user a fresh session ID.
+                    session_regenerate_id(true);
+
+                    $_SESSION['user_id']   = (int) $user['id'];
+                    $_SESSION['user_name'] = $user['full_name'];
+                    $_SESSION['role']      = $user['role'] ?? 'user';
+
+                    if ($_SESSION['role'] === 'admin') {
+                        header('Location: admin/index.php');
+                    } else {
+                        header('Location: dashboard.php');
+                    }
+                    exit;
+                }
             } else {
                 $errors[] = 'Email or password is incorrect.';
             }
@@ -71,6 +97,12 @@ require __DIR__ . '/includes/header.php';
         <?php if ($registered): ?>
             <div class="alert alert-success">
                 Your account has been created. Please log in.
+            </div>
+        <?php endif; ?>
+
+        <?php if ($suspendedNotice): ?>
+            <div class="alert alert-error">
+                Your account is temporarily suspended. Please try again after the suspension ends, or contact the admin.
             </div>
         <?php endif; ?>
 
