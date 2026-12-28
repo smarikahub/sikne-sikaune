@@ -73,14 +73,14 @@ require __DIR__ . '/includes/header.php';
                 <span class="step-num">03</span>
                 <div>
                     <strong>Set your availability.</strong>
-                    <span>Add your weekly free time.</span>
+                    <span>Mark yourself as available or not currently available for skill exchange.</span>
                 </div>
             </li>
             <li class="step">
                 <span class="step-num">04</span>
                 <div>
-                    <strong>Explore exchanges.</strong>
-                    <span>View potential matches, send an exchange request and arrange a learning session after acceptance.</span>
+                    <strong>Explore matches.</strong>
+                    <span>View people who want a skill you teach and can teach a skill you want.</span>
                 </div>
             </li>
         </ol>
