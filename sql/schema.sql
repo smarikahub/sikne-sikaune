@@ -1,66 +1,87 @@
+-- Sikne Sikaune database schema
+-- XAMPP / MySQL 8.x
+-- Run this file once in phpMyAdmin (SQL tab) or with the mysql client
+-- to create a fresh database. It does not contain user accounts or passwords.
 
-<svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 392 410"
-     width="392"
-     height="410">
+CREATE DATABASE IF NOT EXISTS sikne_sikaune
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_0900_ai_ci;
 
-  <defs>
-    <linearGradient id="topColor" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#A96D82"/>
-      <stop offset="100%" stop-color="#986174"/>
-    </linearGradient>
+USE sikne_sikaune;
 
-    <linearGradient id="bottomColor" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#E3A58F"/>
-      <stop offset="100%" stop-color="#D9957F"/>
-    </linearGradient>
-  </defs>
+CREATE TABLE IF NOT EXISTS users (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    full_name VARCHAR(80) NOT NULL,
+    email VARCHAR(120) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('user', 'admin') NOT NULL DEFAULT 'user',
+    teaching_status ENUM('available', 'not_available') NOT NULL DEFAULT 'available',
+    suspended_until DATETIME DEFAULT NULL,
+    suspension_reason VARCHAR(255) DEFAULT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_users_email (email)
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
-  <!-- Top circular arrow -->
-  <path
-    d="M 172 229
-       C 103 225, 51 202, 52 130
-       C 52 69, 91 43, 147 43
-       C 213 43, 271 70, 310 130"
-    fill="none"
-    stroke="url(#topColor)"
-    stroke-width="29"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
+CREATE TABLE IF NOT EXISTS skills (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name VARCHAR(60) NOT NULL,
+    category VARCHAR(40) NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY name (name)
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_0900_ai_ci;
 
-  <path
-    d="M 282 78
-       L 316 126
-       Q 331 143 313 149
-       Q 302 151 294 137
-       L 249 125
-       Z"
-    fill="#A96D82"
-  />
+CREATE TABLE IF NOT EXISTS user_skills (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id INT UNSIGNED NOT NULL,
+    skill_id INT UNSIGNED NOT NULL,
+    type ENUM('teach', 'want') NOT NULL,
+    level ENUM('beginner', 'intermediate', 'advanced') NOT NULL,
+    target_level ENUM('beginner', 'intermediate', 'advanced') DEFAULT NULL,
+    description VARCHAR(250) DEFAULT NULL,
+    priority ENUM('low', 'medium', 'high') DEFAULT NULL,
+    experience VARCHAR(255) DEFAULT NULL,
+    created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY one_per_user_skill_type (user_id, skill_id, type),
+    KEY idx_user_skills_skill_id (skill_id),
+    CONSTRAINT fk_user_skills_user
+        FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_user_skills_skill
+        FOREIGN KEY (skill_id) REFERENCES skills(id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_0900_ai_ci;
 
-  <!-- Bottom circular arrow -->
-  <path
-    d="M 195 200
-       C 270 210, 337 247, 347 310
-       C 359 372, 308 383, 246 375
-       C 178 367, 121 337, 91 292"
-    fill="none"
-    stroke="url(#bottomColor)"
-    stroke-width="29"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-
-  <path
-    d="M 80 277
-       L 146 303
-       L 119 326
-       L 110 350
-       L 76 300
-       Q 68 286 80 277
-       Z"
-    fill="#E3A58F"
-  />
-
-</svg>
+-- Starter catalogue. Safe to run again: existing skill names are skipped.
+INSERT IGNORE INTO skills (id, name, category) VALUES
+(1, 'Canva', 'Design'),
+(2, 'Photoshop', 'Design'),
+(3, 'Poster design', 'Design'),
+(4, 'Video editing', 'Design'),
+(5, 'Photography', 'Design'),
+(6, 'Excel', 'Tech'),
+(7, 'Python', 'Tech'),
+(8, 'Web development', 'Tech'),
+(9, 'Data entry', 'Tech'),
+(10, 'Statistics', 'Tech'),
+(11, 'English', 'Languages'),
+(12, 'Nepali', 'Languages'),
+(13, 'Hindi', 'Languages'),
+(14, 'Mathematics', 'Academics'),
+(15, 'Science', 'Academics'),
+(16, 'Public speaking', 'Academics'),
+(17, 'Guitar', 'Creative'),
+(18, 'Drawing', 'Creative'),
+(19, 'Writing', 'Creative'),
+(20, 'SEO', 'Design'),
+(21, 'cooking', 'lifestyle'),
+(22, 'Baking', 'lifestyle'),
+(23, 'Meal Prep', 'lifestyle'),
+(24, 'CEE', 'Entrance');
